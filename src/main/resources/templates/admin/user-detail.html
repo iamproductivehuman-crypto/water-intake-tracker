@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('User')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: nav('users')}"></header>
+<main class="wrap">
+    <div th:replace="~{fragments/layout :: flash}"></div>
+    <p><a th:href="@{/admin/users}">Back to users</a></p>
+    <h1 th:text="${user.name}">Asha Rao</h1>
+    <p class="muted" th:text="|${user.email} - ${user.enabled ? 'Active' : 'Disabled'}|">asha@example.com - Active</p>
+    <section class="stats">
+        <div><span class="figure" th:text="|${user.dailyGoalMl} ml|">2500 ml</span><span class="muted">daily goal</span></div>
+        <div><span class="figure" th:text="${streak}">4</span><span class="muted">day streak</span></div>
+    </section>
+    <h2>Last 14 days</h2>
+    <ul class="bars">
+        <li th:each="day : ${days}">
+            <span th:text="${#temporals.format(day.date, 'd MMM')}">14 Dec</span>
+            <span class="track"><span class="fill" th:classappend="${day.goalMet} ? 'met'" th:style="|width:${day.barPercent}%|" style="width:70%"></span></span>
+            <span class="num" th:text="${day.totalMl}">1750</span>
+        </li>
+    </ul>
+    <h2>Account</h2>
+    <div class="actions">
+        <form th:action="@{/admin/users/{id}/toggle(id=${user.id})}" method="post">
+            <button type="submit" class="secondary" th:text="${user.enabled} ? 'Disable account' : 'Enable account'">Disable account</button>
+        </form>
+        <form th:action="@{/admin/users/{id}/delete(id=${user.id})}" method="post"
+              data-confirm="Delete this user and all their entries?">
+            <button type="submit" class="danger">Delete user</button>
+        </form>
+    </div>
+</main>
+<script th:src="@{/js/confirm.js}"></script>
+</body>
+</html>

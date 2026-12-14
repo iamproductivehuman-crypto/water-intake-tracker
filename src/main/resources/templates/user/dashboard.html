@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Today')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: nav('today')}"></header>
+<main class="wrap">
+    <div th:replace="~{fragments/layout :: flash}"></div>
+    <p class="notice" id="reminder" hidden
+       th:attr="data-interval=${reminderMinutes},data-since=${minutesSince}"
+       data-interval="0" data-since="-1">Time for a glass of water.</p>
+
+    <section class="today">
+        <div class="glass" role="img" th:attr="aria-label=|${summary.percent} percent of daily goal|">
+            <div class="water" th:style="|height:${summary.barPercent}%|" style="height:60%"></div>
+        </div>
+        <div>
+            <h1>Today</h1>
+            <p class="total"><span th:text="${summary.totalMl}">1500</span> <small th:text="|of ${summary.goalMl} ml|">of 2500 ml</small></p>
+            <p class="muted" th:if="${!summary.goalMet}" th:text="|${remaining} ml to go (${summary.percent}%)|">1000 ml to go (60%)</p>
+            <p class="good" th:if="${summary.goalMet}">Daily goal reached.</p>
+
+            <form th:action="@{/app/entries}" method="post" class="quick">
+                <button name="amount" value="150">150 ml</button>
+                <button name="amount" value="250">250 ml</button>
+                <button name="amount" value="500">500 ml</button>
+            </form>
+            <form th:action="@{/app/entries}" method="post" class="inline">
+                <input type="number" name="amount" min="50" max="2000" placeholder="Other amount (ml)" aria-label="Amount in millilitres" required>
+                <button type="submit" class="secondary">Add</button>
+            </form>
+        </div>
+    </section>
+
+    <section class="stats">
+        <div><span class="figure" th:text="${streak}">4</span><span class="muted">day streak</span></div>
+        <div><span class="figure" th:text="|${average} ml|">2100 ml</span><span class="muted">daily average, last 7 days</span></div>
+    </section>
+
+    <section class="columns">
+        <div>
+            <h2>Last 7 days</h2>
+            <ul class="bars">
+                <li th:each="day : ${week}">
+                    <span th:text="${#temporals.format(day.date, 'EEE')}">Mon</span>
+                    <span class="track"><span class="fill" th:classappend="${day.goalMet} ? 'met'" th:style="|width:${day.barPercent}%|" style="width:70%"></span></span>
+                    <span class="num" th:text="${day.totalMl}">1750</span>
+                </li>
+            </ul>
+        </div>
+        <div>
+            <h2>Entries</h2>
+            <p class="muted" th:if="${#lists.isEmpty(entries)}">Nothing logged yet today.</p>
+            <table th:unless="${#lists.isEmpty(entries)}">
+                <tbody>
+                <tr th:each="entry : ${entries}">
+                    <td th:text="${#temporals.format(entry.consumedAt, 'hh:mm a')}">09:30 AM</td>
+                    <td class="num" th:text="|${entry.amountMl} ml|">250 ml</td>
+                    <td class="num">
+                        <form th:action="@{/app/entries/{id}/delete(id=${entry.id})}" method="post">
+                            <button type="submit" class="link">Remove</button>
+                        </form>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+</main>
+<script th:src="@{/js/reminder.js}"></script>
+</body>
+</html>

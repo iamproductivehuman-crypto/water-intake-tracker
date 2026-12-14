@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:fragment="head(title)">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="|${title} - AquaTrack|">AquaTrack</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}" href="../../static/css/app.css">
+</head>
+<body>
+
+<header th:fragment="nav(active)" class="topbar">
+    <div class="wrap">
+        <a class="brand" th:href="@{/}">AquaTrack</a>
+        <nav th:if="${me != null and !me.admin}">
+            <a th:href="@{/app}" th:classappend="${active == 'today'} ? 'on'">Today</a>
+            <a th:href="@{/app/history}" th:classappend="${active == 'history'} ? 'on'">History</a>
+            <a th:href="@{/app/profile}" th:classappend="${active == 'profile'} ? 'on'">Profile</a>
+            <a th:href="@{/password}" th:classappend="${active == 'password'} ? 'on'">Password</a>
+        </nav>
+        <nav th:if="${me != null and me.admin}">
+            <a th:href="@{/admin}" th:classappend="${active == 'overview'} ? 'on'">Overview</a>
+            <a th:href="@{/admin/users}" th:classappend="${active == 'users'} ? 'on'">Users</a>
+            <a th:href="@{/password}" th:classappend="${active == 'password'} ? 'on'">Password</a>
+        </nav>
+        <form th:if="${me != null}" th:action="@{/logout}" method="post" class="signout">
+            <button type="submit" class="link">Sign out</button>
+        </form>
+        <nav th:if="${me == null}">
+            <a th:href="@{/login}">Sign in</a>
+            <a th:href="@{/register}">Create account</a>
+        </nav>
+    </div>
+</header>
+
+<div th:fragment="flash">
+    <p class="notice" role="status" th:if="${message}" th:text="${message}"></p>
+    <p class="notice bad" role="alert" th:if="${error}" th:text="${error}"></p>
+</div>
+</body>
+</html>

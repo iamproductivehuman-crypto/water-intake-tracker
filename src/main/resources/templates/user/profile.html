@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Profile')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: nav('profile')}"></header>
+<main class="wrap narrow">
+    <h1>Profile</h1>
+    <div th:replace="~{fragments/layout :: flash}"></div>
+    <p class="muted" th:if="${me != null}" th:text="${me.email}">you@example.com</p>
+    <form th:action="@{/app/profile}" th:object="${form}" method="post" class="stack">
+        <label>Name
+            <input type="text" th:field="*{name}" required maxlength="80">
+            <span class="field-error" th:errors="*{name}"></span>
+        </label>
+        <label>Weight in kg (optional)
+            <input type="number" th:field="*{weightKg}" min="20" max="300">
+            <span class="field-error" th:errors="*{weightKg}"></span>
+        </label>
+        <label>Daily goal in ml
+            <input type="number" th:field="*{dailyGoalMl}" required min="500" max="6000" step="50">
+            <span class="field-error" th:errors="*{dailyGoalMl}"></span>
+            <span class="muted" th:if="${suggestedGoal != null}" th:text="|Suggested for your weight: ${suggestedGoal} ml. This is a general estimate, not medical advice.|"></span>
+        </label>
+        <label>Reminder
+            <select th:field="*{reminderMinutes}">
+                <option value="0">Off</option>
+                <option value="30">Every 30 minutes</option>
+                <option value="60">Every hour</option>
+                <option value="90">Every 90 minutes</option>
+                <option value="120">Every 2 hours</option>
+            </select>
+            <span class="muted">Shown while the Today page is open.</span>
+        </label>
+        <button type="submit">Save</button>
+    </form>
+</main>
+</body>
+</html>

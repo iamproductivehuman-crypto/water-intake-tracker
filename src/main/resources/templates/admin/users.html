@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Users')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: nav('users')}"></header>
+<main class="wrap">
+    <div th:replace="~{fragments/layout :: flash}"></div>
+    <div class="heading">
+        <h1>Users</h1>
+        <form th:action="@{/admin/users}" method="get" class="inline">
+            <input type="search" name="q" th:value="${q}" placeholder="Name or email" aria-label="Search users">
+            <button type="submit" class="secondary">Search</button>
+        </form>
+    </div>
+    <p class="muted" th:if="${#lists.isEmpty(users)}">No users found.</p>
+    <div class="scroll" th:unless="${#lists.isEmpty(users)}">
+        <table>
+            <thead><tr><th>Name</th><th>Email</th><th class="num">Today</th><th>Joined</th><th>Status</th></tr></thead>
+            <tbody>
+            <tr th:each="u : ${users}">
+                <td><a th:href="@{/admin/users/{id}(id=${u.id})}" th:text="${u.name}">Asha Rao</a></td>
+                <td th:text="${u.email}">asha@example.com</td>
+                <td class="num" th:text="|${totals.containsKey(u.id) ? totals[u.id] : 0} ml|">1500 ml</td>
+                <td th:text="${#temporals.format(u.joinedOn, 'd MMM yyyy')}">1 Dec 2026</td>
+                <td th:text="${u.enabled} ? 'Active' : 'Disabled'">Active</td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</main>
+</body>
+</html>

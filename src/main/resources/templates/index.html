@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Home')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: nav('none')}"></header>
+<main class="wrap hero">
+    <h1>Know how much water you drank today.</h1>
+    <p class="lead">Log each glass in one tap, set a daily goal that suits you, and see how your week is going.</p>
+    <p class="actions">
+        <a class="button" th:href="@{/register}">Create account</a>
+        <a class="button secondary" th:href="@{/login}">Sign in</a>
+    </p>
+    <dl class="points">
+        <div><dt>Quick logging</dt><dd>Preset amounts or any value you type.</dd></div>
+        <div><dt>Personal goal</dt><dd>Set it yourself, or start from a suggestion based on your weight.</dd></div>
+        <div><dt>History</dt><dd>Thirty days of totals, goal streaks and a CSV download.</dd></div>
+    </dl>
+</main>
+</body>
+</html>
