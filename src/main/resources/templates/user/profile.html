@@ -7,7 +7,7 @@
     <h1>Profile</h1>
     <div th:replace="~{fragments/layout :: flash}"></div>
     <p class="muted" th:if="${me != null}" th:text="${me.email}">you@example.com</p>
-    <form th:action="@{/app/profile}" th:object="${form}" method="post" class="stack">
+    <form th:action="@{/app/profile}" th:object="${form}" method="post" class="card stack">
         <label>Name
             <input type="text" th:field="*{name}" required maxlength="80">
             <span class="field-error" th:errors="*{name}"></span>

@@ -9,52 +9,62 @@
        th:attr="data-interval=${reminderMinutes},data-since=${minutesSince}"
        data-interval="0" data-since="-1">Time for a glass of water.</p>
 
-    <section class="today">
-        <div class="glass" role="img" th:attr="aria-label=|${summary.percent} percent of daily goal|">
-            <div class="water" th:style="|height:${summary.barPercent}%|" style="height:60%"></div>
-        </div>
+    <div class="heading">
         <div>
-            <h1>Today</h1>
-            <p class="total"><span th:text="${summary.totalMl}">1500</span> <small th:text="|of ${summary.goalMl} ml|">of 2500 ml</small></p>
-            <p class="muted" th:if="${!summary.goalMet}" th:text="|${remaining} ml to go (${summary.percent}%)|">1000 ml to go (60%)</p>
-            <p class="good" th:if="${summary.goalMet}">Daily goal reached.</p>
+            <h1 th:text="|Hello, ${me.name}|">Hello, Asha</h1>
+            <p class="muted" th:text="${#temporals.format(summary.date, 'EEEE, d MMMM')}">Monday, 14 December</p>
+        </div>
+    </div>
 
+    <section class="card today">
+        <div class="tank" role="img" th:attr="aria-label=|${summary.percent} percent of daily goal|">
+            <div class="water" th:style="|height:${summary.barPercent}%|" style="height:60%"></div>
+            <div class="reading">
+                <strong th:text="|${summary.percent}%|">60%</strong>
+                <span th:text="|${summary.totalMl} of ${summary.goalMl} ml|">1500 of 2500 ml</span>
+            </div>
+        </div>
+        <div class="log">
+            <h2>Add water</h2>
+            <p class="muted" th:if="${!summary.goalMet}" th:text="|${remaining} ml left to reach your goal.|">1000 ml left to reach your goal.</p>
+            <p class="badge good" th:if="${summary.goalMet}">Daily goal reached</p>
             <form th:action="@{/app/entries}" method="post" class="quick">
-                <button name="amount" value="150">150 ml</button>
-                <button name="amount" value="250">250 ml</button>
-                <button name="amount" value="500">500 ml</button>
+                <button name="amount" value="150"><strong>150 ml</strong><span>Small cup</span></button>
+                <button name="amount" value="250"><strong>250 ml</strong><span>Glass</span></button>
+                <button name="amount" value="500"><strong>500 ml</strong><span>Bottle</span></button>
             </form>
             <form th:action="@{/app/entries}" method="post" class="inline">
-                <input type="number" name="amount" min="50" max="2000" placeholder="Other amount (ml)" aria-label="Amount in millilitres" required>
-                <button type="submit" class="secondary">Add</button>
+                <input type="number" name="amount" min="50" max="2000" placeholder="Other amount in ml" aria-label="Amount in millilitres" required>
+                <button type="submit">Add</button>
             </form>
         </div>
     </section>
 
-    <section class="stats">
-        <div><span class="figure" th:text="${streak}">4</span><span class="muted">day streak</span></div>
-        <div><span class="figure" th:text="|${average} ml|">2100 ml</span><span class="muted">daily average, last 7 days</span></div>
+    <section class="grid two">
+        <div class="card stat"><span class="muted">Current streak</span><strong th:text="|${streak} ${streak == 1 ? 'day' : 'days'}|">4 days</strong></div>
+        <div class="card stat"><span class="muted">Daily average, last 7 days</span><strong th:text="|${average} ml|">2100 ml</strong></div>
     </section>
 
-    <section class="columns">
-        <div>
+    <section class="grid two">
+        <div class="card">
             <h2>Last 7 days</h2>
-            <ul class="bars">
+            <ul class="columns-chart">
                 <li th:each="day : ${week}">
-                    <span th:text="${#temporals.format(day.date, 'EEE')}">Mon</span>
-                    <span class="track"><span class="fill" th:classappend="${day.goalMet} ? 'met'" th:style="|width:${day.barPercent}%|" style="width:70%"></span></span>
-                    <span class="num" th:text="${day.totalMl}">1750</span>
+                    <span class="value" th:text="${day.totalMl}">1750</span>
+                    <span class="column"><span class="fill" th:classappend="${day.goalMet} ? 'met'" th:style="|height:${day.barPercent}%|" style="height:70%"></span></span>
+                    <span class="day" th:text="${#temporals.format(day.date, 'EEE')}">Mon</span>
                 </li>
             </ul>
+            <p class="legend"><span class="key met"></span> Goal reached <span class="key"></span> Below goal</p>
         </div>
-        <div>
-            <h2>Entries</h2>
-            <p class="muted" th:if="${#lists.isEmpty(entries)}">Nothing logged yet today.</p>
+        <div class="card">
+            <h2>Today's entries</h2>
+            <p class="empty" th:if="${#lists.isEmpty(entries)}">Nothing logged yet. Add your first glass above.</p>
             <table th:unless="${#lists.isEmpty(entries)}">
                 <tbody>
                 <tr th:each="entry : ${entries}">
                     <td th:text="${#temporals.format(entry.consumedAt, 'hh:mm a')}">09:30 AM</td>
-                    <td class="num" th:text="|${entry.amountMl} ml|">250 ml</td>
+                    <td class="num strong" th:text="|${entry.amountMl} ml|">250 ml</td>
                     <td class="num">
                         <form th:action="@{/app/entries/{id}/delete(id=${entry.id})}" method="post">
                             <button type="submit" class="link">Remove</button>

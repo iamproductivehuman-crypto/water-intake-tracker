@@ -9,24 +9,26 @@
         <h1>Users</h1>
         <form th:action="@{/admin/users}" method="get" class="inline">
             <input type="search" name="q" th:value="${q}" placeholder="Name or email" aria-label="Search users">
-            <button type="submit" class="secondary">Search</button>
+            <button type="submit">Search</button>
         </form>
     </div>
-    <p class="muted" th:if="${#lists.isEmpty(users)}">No users found.</p>
-    <div class="scroll" th:unless="${#lists.isEmpty(users)}">
-        <table>
+    <section class="card scroll">
+        <p class="empty" th:if="${#lists.isEmpty(users)}">No users found.</p>
+        <table th:unless="${#lists.isEmpty(users)}">
             <thead><tr><th>Name</th><th>Email</th><th class="num">Today</th><th>Joined</th><th>Status</th></tr></thead>
             <tbody>
             <tr th:each="u : ${users}">
-                <td><a th:href="@{/admin/users/{id}(id=${u.id})}" th:text="${u.name}">Asha Rao</a></td>
+                <td><a class="person" th:href="@{/admin/users/{id}(id=${u.id})}">
+                    <span class="avatar" th:text="${#strings.toUpperCase(#strings.substring(u.name, 0, 1))}">A</span>
+                    <span th:text="${u.name}">Asha Rao</span></a></td>
                 <td th:text="${u.email}">asha@example.com</td>
-                <td class="num" th:text="|${totals.containsKey(u.id) ? totals[u.id] : 0} ml|">1500 ml</td>
+                <td class="num strong" th:text="|${totals.containsKey(u.id) ? totals[u.id] : 0} ml|">1500 ml</td>
                 <td th:text="${#temporals.format(u.joinedOn, 'd MMM yyyy')}">1 Dec 2026</td>
-                <td th:text="${u.enabled} ? 'Active' : 'Disabled'">Active</td>
+                <td><span class="badge" th:classappend="${u.enabled} ? 'good' : 'bad'" th:text="${u.enabled} ? 'Active' : 'Disabled'">Active</span></td>
             </tr>
             </tbody>
         </table>
-    </div>
+    </section>
 </main>
 </body>
 </html>

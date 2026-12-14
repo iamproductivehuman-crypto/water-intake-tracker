@@ -3,19 +3,24 @@
 <head th:replace="~{fragments/layout :: head('Sign in')}"></head>
 <body>
 <header th:replace="~{fragments/layout :: nav('none')}"></header>
-<main class="wrap narrow">
-    <h1>Sign in</h1>
-    <p class="notice" th:if="${param.registered}">Account created. You can sign in now.</p>
-    <p class="notice" th:if="${param.logout}">You have been signed out.</p>
-    <p class="notice bad" th:if="${param.error}">Sign in failed. Check your email and password. Disabled accounts cannot sign in.</p>
-    <p class="notice bad" th:if="${param.disabled}">This account is no longer active.</p>
-    <form th:action="@{/login}" method="post" class="stack">
-        <label>Email <input type="email" name="email" required autofocus autocomplete="username"></label>
-        <label>Password <input type="password" name="password" required autocomplete="current-password"></label>
-        <button type="submit">Sign in</button>
-    </form>
-    <p class="muted">No account? <a th:href="@{/register}">Create one</a></p>
-    <p class="muted"><a th:href="@{/admin/register}">Register as administrator</a></p>
+<main class="wrap">
+    <div class="auth">
+        <aside th:replace="~{fragments/layout :: side}"></aside>
+        <section class="auth-form">
+            <h1>Welcome back</h1>
+            <p class="notice" th:if="${param.registered}">Account created. You can sign in now.</p>
+            <p class="notice" th:if="${param.logout}">You have been signed out.</p>
+            <p class="notice bad" th:if="${param.error}">Sign in failed. Check your email and password. Disabled accounts cannot sign in.</p>
+            <p class="notice bad" th:if="${param.disabled}">This account is no longer active.</p>
+            <form th:action="@{/login}" method="post" class="stack">
+                <label>Email <input type="email" name="email" required autofocus autocomplete="username"></label>
+                <label>Password <input type="password" name="password" required autocomplete="current-password"></label>
+                <button type="submit">Sign in</button>
+            </form>
+            <p class="muted">No account? <a th:href="@{/register}">Create one</a></p>
+            <p class="muted"><a th:href="@{/admin/register}">Register as administrator</a></p>
+        </section>
+    </div>
 </main>
 </body>
 </html>

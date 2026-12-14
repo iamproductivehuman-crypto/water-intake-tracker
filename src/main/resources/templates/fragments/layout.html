@@ -4,13 +4,18 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title th:text="|${title} - AquaTrack|">AquaTrack</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap">
     <link rel="stylesheet" th:href="@{/css/app.css}" href="../../static/css/app.css">
 </head>
 <body>
 
 <header th:fragment="nav(active)" class="topbar">
     <div class="wrap">
-        <a class="brand" th:href="@{/}">AquaTrack</a>
+        <a class="brand" th:href="@{/}">
+            <svg width="22" height="26" viewBox="0 0 22 26" aria-hidden="true"><path d="M11 1C11 1 2 11.500 2 17a9 9 0 0 0 18 0C20 11.500 11 1 11 1Z" fill="currentColor"/></svg>
+            AquaTrack
+        </a>
         <nav th:if="${me != null and !me.admin}">
             <a th:href="@{/app}" th:classappend="${active == 'today'} ? 'on'">Today</a>
             <a th:href="@{/app/history}" th:classappend="${active == 'history'} ? 'on'">History</a>
@@ -23,12 +28,12 @@
             <a th:href="@{/password}" th:classappend="${active == 'password'} ? 'on'">Password</a>
         </nav>
         <form th:if="${me != null}" th:action="@{/logout}" method="post" class="signout">
-            <button type="submit" class="link">Sign out</button>
+            <button type="submit" class="ghost small">Sign out</button>
         </form>
-        <nav th:if="${me == null}">
+        <div th:if="${me == null}" class="guest">
             <a th:href="@{/login}">Sign in</a>
-            <a th:href="@{/register}">Create account</a>
-        </nav>
+            <a class="button small" th:href="@{/register}">Create account</a>
+        </div>
     </div>
 </header>
 
@@ -36,5 +41,10 @@
     <p class="notice" role="status" th:if="${message}" th:text="${message}"></p>
     <p class="notice bad" role="alert" th:if="${error}" th:text="${error}"></p>
 </div>
+
+<aside th:fragment="side" class="auth-side">
+    <h2>Small glasses, steady habit.</h2>
+    <p>Log what you drink, follow your daily goal and keep your streak going.</p>
+</aside>
 </body>
 </html>

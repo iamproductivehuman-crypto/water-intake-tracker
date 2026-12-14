@@ -6,19 +6,21 @@
 <main class="wrap">
     <div th:replace="~{fragments/layout :: flash}"></div>
     <div class="heading">
-        <h1>History</h1>
-        <a class="button secondary" th:href="@{/app/export.csv}">Download CSV</a>
+        <div>
+            <h1>History</h1>
+            <p class="muted" th:text="|Goal reached on ${goalDays} of the last 30 days.|">Goal reached on 12 of the last 30 days.</p>
+        </div>
+        <a class="button ghost" th:href="@{/app/export.csv}">Download CSV</a>
     </div>
-    <p class="muted" th:text="|Goal reached on ${goalDays} of the last 30 days.|">Goal reached on 12 of the last 30 days.</p>
 
-    <section th:if="${selected != null}">
+    <section class="card" th:if="${selected != null}">
         <h2 th:text="${#temporals.format(selected, 'd MMMM yyyy')}">14 December 2026</h2>
-        <p class="muted" th:if="${#lists.isEmpty(entries)}">No entries on this day.</p>
+        <p class="empty" th:if="${#lists.isEmpty(entries)}">No entries on this day.</p>
         <table th:unless="${#lists.isEmpty(entries)}">
             <tbody>
             <tr th:each="entry : ${entries}">
                 <td th:text="${#temporals.format(entry.consumedAt, 'hh:mm a')}">09:30 AM</td>
-                <td class="num" th:text="|${entry.amountMl} ml|">250 ml</td>
+                <td class="num strong" th:text="|${entry.amountMl} ml|">250 ml</td>
                 <td class="num">
                     <form th:action="@{/app/entries/{id}/delete(id=${entry.id},date=${selected})}" method="post">
                         <button type="submit" class="link">Remove</button>
@@ -29,19 +31,22 @@
         </table>
     </section>
 
-    <div class="scroll">
+    <section class="card scroll">
         <table>
-            <thead><tr><th>Date</th><th class="num">Total</th><th class="num">Goal</th><th>Status</th></tr></thead>
+            <thead><tr><th>Date</th><th class="num">Total</th><th>Progress</th><th>Status</th></tr></thead>
             <tbody>
             <tr th:each="day : ${days}">
                 <td><a th:href="@{/app/history(date=${day.date})}" th:text="${#temporals.format(day.date, 'EEE, d MMM')}">Mon, 14 Dec</a></td>
-                <td class="num" th:text="|${day.totalMl} ml|">1500 ml</td>
-                <td class="num" th:text="|${day.percent}%|">60%</td>
-                <td th:text="${day.goalMet} ? 'Reached' : (${day.totalMl > 0} ? 'Short' : 'No entries')">Short</td>
+                <td class="num strong" th:text="|${day.totalMl} ml|">1500 ml</td>
+                <td class="progress-cell">
+                    <span class="track"><span class="fill" th:classappend="${day.goalMet} ? 'met'" th:style="|width:${day.barPercent}%|" style="width:60%"></span></span>
+                    <span class="muted" th:text="|${day.percent}%|">60%</span>
+                </td>
+                <td><span class="badge" th:classappend="${day.goalMet} ? 'good'" th:text="${day.goalMet} ? 'Reached' : (${day.totalMl > 0} ? 'Short' : 'No entries')">Short</span></td>
             </tr>
             </tbody>
         </table>
-    </div>
+    </section>
 </main>
 </body>
 </html>

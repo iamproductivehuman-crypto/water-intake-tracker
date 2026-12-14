@@ -4,27 +4,29 @@
 <body>
 <header th:replace="~{fragments/layout :: nav('overview')}"></header>
 <main class="wrap">
-    <h1>Overview</h1>
-    <section class="stats">
-        <div><span class="figure" th:text="${userCount}">24</span><span class="muted">registered users</span></div>
-        <div><span class="figure" th:text="${activeToday}">9</span><span class="muted">logged water today</span></div>
-        <div><span class="figure" th:text="${goalMetToday}">3</span><span class="muted">reached their goal today</span></div>
-        <div><span class="figure" th:text="|${#numbers.formatDecimal(litresToday, 1, 1)} L|">14.5 L</span><span class="muted">total intake today</span></div>
+    <div class="heading"><div><h1>Overview</h1><p class="muted">Activity across all users today.</p></div></div>
+    <section class="grid four">
+        <div class="card stat"><span class="muted">Registered users</span><strong th:text="${userCount}">24</strong></div>
+        <div class="card stat"><span class="muted">Logged water today</span><strong th:text="${activeToday}">9</strong></div>
+        <div class="card stat"><span class="muted">Reached goal today</span><strong th:text="${goalMetToday}">3</strong></div>
+        <div class="card stat"><span class="muted">Total intake today</span><strong th:text="|${#numbers.formatDecimal(litresToday, 1, 1)} L|">14.5 L</strong></div>
     </section>
-    <h2>Active today</h2>
-    <p class="muted" th:if="${#lists.isEmpty(users)}">No user has logged water today.</p>
-    <div class="scroll" th:unless="${#lists.isEmpty(users)}">
-        <table>
+    <section class="card scroll">
+        <h2>Active today</h2>
+        <p class="empty" th:if="${#lists.isEmpty(users)}">No user has logged water today.</p>
+        <table th:unless="${#lists.isEmpty(users)}">
             <thead><tr><th>Name</th><th class="num">Today</th><th class="num">Goal</th></tr></thead>
             <tbody>
             <tr th:each="u : ${users}">
-                <td><a th:href="@{/admin/users/{id}(id=${u.id})}" th:text="${u.name}">Asha Rao</a></td>
-                <td class="num" th:text="|${totals[u.id]} ml|">1500 ml</td>
+                <td><a class="person" th:href="@{/admin/users/{id}(id=${u.id})}">
+                    <span class="avatar" th:text="${#strings.toUpperCase(#strings.substring(u.name, 0, 1))}">A</span>
+                    <span th:text="${u.name}">Asha Rao</span></a></td>
+                <td class="num strong" th:text="|${totals[u.id]} ml|">1500 ml</td>
                 <td class="num" th:text="|${u.dailyGoalMl} ml|">2500 ml</td>
             </tr>
             </tbody>
         </table>
-    </div>
+    </section>
 </main>
 </body>
 </html>
